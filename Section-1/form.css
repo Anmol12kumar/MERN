@@ -1,0 +1,64 @@
+* 
+{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+    font-family: 'Montserrat';
+}
+body 
+{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card
+{
+    background-color: rgb(6, 130, 238);
+    width: 30%;   
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+}
+.form-title
+{
+    text-align: center;
+    font-size: 30px;
+}
+form
+{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+label
+{
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 500;
+}
+.text-input
+{
+    padding: 10px 5px;
+    border: none;
+    border-radius: 8px;
+}
+.btn
+{
+    padding: 5px 10px;
+    font-size: 18px;
+    font-weight: 500;
+    width: 50%;
+    margin: 15px auto;
+    border-radius: 8px;
+    border: 2px solid black;
+}
+.acc
+{
+    text-align: center;
+    margin-top: 15px;
+}
+.link
+{
+    text-align: right;
+}

@@ -1,0 +1,80 @@
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  background-image: linear-gradient( 109.6deg,  rgba(164,250,245,1) 11.2%, rgba(4,67,163,1) 91.1% );
+}
+
+h1 
+{
+  margin-bottom: 30px;
+}
+
+.pizza-grid 
+{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.pizza-card 
+{
+  background: lightgray;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  padding: 15px;
+  position: relative;
+  transition: transform 0.5s ease;
+}
+
+.pizza-card:hover 
+{
+  transform: scale(1.03);
+}
+
+.pizza-card img 
+{
+  width: 100%;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  object-fit: cover;
+  height: 150px;
+}
+
+.pizza-card h2 
+{
+  font-size: 30px;
+  margin: 10px 0 5px;
+
+}
+
+.price 
+{
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.rating, .delivery 
+{
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.discount 
+{
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e74c3c;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  border-radius: 5px;
+}
+
+button
+{
+  background-color: yellow;
+}
