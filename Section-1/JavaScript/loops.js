@@ -22,7 +22,7 @@ for (let num = 186; num <= 1523; num++)
 {
   if (num % 3 == 0 && num % 5 == 0 && num % 2 != 0) 
     {
-        // console.log(num);
+        // console.log(num)
     }
 }
 
@@ -39,7 +39,7 @@ while (z <= 20)
 
 correct_pass = 123
 
-pass = 1234
+pass = 1237
 
 while (pass == correct_pass)
 {

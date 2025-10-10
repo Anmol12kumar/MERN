@@ -104,4 +104,3 @@ for (let i = 65; i <= 265; i++)
             // console.log(i)
         }
 }
-

@@ -74,11 +74,3 @@ else
 {
     console.log("Not perfect sqr")
 }
-
-
-
-
-
-
-
-
