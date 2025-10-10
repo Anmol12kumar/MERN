@@ -101,7 +101,7 @@ for (let i = 65; i <= 265; i++)
 {
     if (isDivisible(i)) 
         {
-            console.log(i)
+            // console.log(i)
         }
 }
 
