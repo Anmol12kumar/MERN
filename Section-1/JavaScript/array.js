@@ -30,7 +30,7 @@ movies[2] = 'Kantara'
 movies[5] = 'Jawan'
 // console.log(movies)
 
-// movies.push('Pathaan') // adds at the end
+movies.push('Pathaan') // adds at the end
 // console.log(movies.push('Pathaan'))
 
 movies.unshift('Avatar') // adds at the beginning

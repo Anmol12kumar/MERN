@@ -30,8 +30,8 @@ function calculatePercentage(marks)
 
         let percentage = (total / 500) * 100;
 
-        // console.log(`Total Marks: ${total}`)
-        // console.log(`Percentage: ${percentage}%`)
+        // console.log("Total Marks:" +total)
+        // console.log("Percentage:" +percentage)
 }
 
 let studentMarks = [85, 90, 78, 92, 88]
