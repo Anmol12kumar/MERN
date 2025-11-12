@@ -18,10 +18,10 @@ const EventHandling = () => {
     return (
         <div className='container mx-auto py-5 cursor-none'
             onMouseMove={(e) => {
-                const circle = document.getElementById('target');
-                circle.style.left = e.clientX - 20 + 'px';
-                circle.style.top = e.clientY - 20 + 'px';
-                console.log(e.clientX, e.clientY);                
+                const circle = document.getElementById('target');            //getting the circle element by id
+                circle.style.left = e.clientX - 20 + 'px';                   //to center the circle on cursor
+                circle.style.top = e.clientY - 20 + 'px';                    //to center the circle on cursor
+                console.log(e.clientX, e.clientY);                           //to get the x and y coordinates of the mouse pointer
             }}
         >
             <h1>Event Handling Page</h1>

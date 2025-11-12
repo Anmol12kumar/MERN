@@ -1,6 +1,30 @@
+'use client';                                                     //to enable client side rendering
+import { useFormik } from 'formik';
 import React from 'react'
+import * as Yup from 'yup';
+
+const SignupSchema = Yup.object().shape({                        //schema for form validation
+  name: Yup.string().min(2, 'Too Short!').max(30, 'Too Long!').required('naam nahi hai kya...'),
+  email: Yup.string().email('Invalid email').required('email chahiye bhai...!'),
+  password: Yup.string().min(7, 'Password too short').required('password chahiye bhai...!'),
+  confirmPassword: Yup.string().required('confirm your password').oneOf([Yup.ref('password')], 'Passwords alag hai bhai...!') 
+});                     
 
 const SignUp = () => {
+
+  const signupForm = useFormik({                                  //useFormik is a hook that takes care of form state and submission
+    initialValues: {                                              //initial values of the form fields
+      name: '',
+      email: '',
+      password: '',
+      confirmPassword: ''
+    },
+    onSubmit: (values) => {                                       //function to handle form submission
+      console.log(values);
+    },
+    validationSchema: SignupSchema,                                //attaching the validation schema to the form
+  });
+
   return (
     <div className="mt-7 w-1/3 mx-auto bg-white border border-gray-200 rounded-xl shadow-2xs dark:bg-neutral-600 dark:border-neutral-800">
   <div className="p-4 sm:p-7">
@@ -53,8 +77,51 @@ const SignUp = () => {
         Or
       </div>
       {/* Form */}
-      <form>
+      <form onSubmit={signupForm.handleSubmit}> 
         <div className="grid gap-y-4">
+          {/* Form Group */}
+          <div>
+            <label
+              htmlFor="name"
+              className="block text-sm mb-2 dark:text-white"
+            >
+              Name
+            </label>
+            <div className="relative">
+              <input
+                type="name"
+                id="name"
+                name="name"
+                onChange={signupForm.handleChange}
+                value={signupForm.values.name}
+                className="py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-700"
+                required=""
+                aria-describedby="name-error"
+              />
+              <div className="hidden absolute inset-y-0 end-0 pointer-events-none pe-3">
+                <svg
+                  className="size-5 text-red-500"
+                  width={16}
+                  height={16}
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                </svg>
+              </div>
+            </div>
+            {
+              (signupForm.errors.name && signupForm.touched.name) && (      //
+                <p className='text-xs text-red-600 mt-2'>
+                  {
+                    signupForm.errors.name                    //displaying error message for name field
+                  }
+                </p>
+              )
+            }
+          </div>
+          {/* End Form Group */}
           {/* Form Group */}
           <div>
             <label
@@ -68,6 +135,8 @@ const SignUp = () => {
                 type="email"
                 id="email"
                 name="email"
+                onChange={signupForm.handleChange}
+                value={signupForm.values.email}
                 className="py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
                 required=""
                 aria-describedby="email-error"
@@ -85,9 +154,15 @@ const SignUp = () => {
                 </svg>
               </div>
             </div>
-            <p className="hidden text-xs text-red-600 mt-2" id="email-error">
-              Please include a valid email address so we can get back to you
-            </p>
+            {
+              (signupForm.errors.email && signupForm.touched.email) && (      //
+                <p className='text-xs text-red-600 mt-2'>
+                  {
+                    signupForm.errors.email                    //displaying error message for name field
+                  }
+                </p>
+              )
+            }
           </div>
           {/* End Form Group */}
           {/* Form Group */}
@@ -103,6 +178,8 @@ const SignUp = () => {
                 type="password"
                 id="password"
                 name="password"
+                onChange={signupForm.handleChange}
+                value={signupForm.values.password}
                 className="py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
                 required=""
                 aria-describedby="password-error"
@@ -120,15 +197,21 @@ const SignUp = () => {
                 </svg>
               </div>
             </div>
-            <p className="hidden text-xs text-red-600 mt-2" id="password-error">
-              8+ characters required
-            </p>
+            {
+              (signupForm.errors.password && signupForm.touched.password) && (      
+                <p className='text-xs text-red-600 mt-2'>
+                  {
+                    signupForm.errors.password                    //displaying error message for name field
+                  }
+                </p>
+              )
+            }
           </div>
           {/* End Form Group */}
           {/* Form Group */}
           <div>
             <label
-              htmlFor="confirm-password"
+              htmlFor="confirmPassword"
               className="block text-sm mb-2 dark:text-white"
             >
               Confirm Password
@@ -136,11 +219,13 @@ const SignUp = () => {
             <div className="relative">
               <input
                 type="password"
-                id="confirm-password"
-                name="confirm-password"
+                id="confirmPassword"
+                name="confirmPassword"
+                onChange={signupForm.handleChange}
+                value={signupForm.values.confirmPassword}
                 className="py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
                 required=""
-                aria-describedby="confirm-password-error"
+                aria-describedby="confirmPassword-error"
               />
               <div className="hidden absolute inset-y-0 end-0 pointer-events-none pe-3">
                 <svg
@@ -155,12 +240,15 @@ const SignUp = () => {
                 </svg>
               </div>
             </div>
-            <p
-              className="hidden text-xs text-red-600 mt-2"
-              id="confirm-password-error"
-            >
-              Password does not match the password
-            </p>
+            {
+              (signupForm.errors.confirmPassword && signupForm.touched.confirmPassword) && (      
+                <p className='text-xs text-red-600 mt-2'>
+                  {
+                    signupForm.errors.confirmPassword                    //displaying error message for name field
+                  }
+                </p>
+              )
+            }
           </div>
           {/* End Form Group */}
           {/* Checkbox */}
