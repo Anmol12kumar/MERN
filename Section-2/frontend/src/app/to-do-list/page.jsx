@@ -12,18 +12,18 @@ const TodoList = () => {
         if (e.key === 'Enter') {
             console.log(e.target.value);
 
-            const newTask = {                                     //object to hold new task details
+            const newTask = {                                                             //object to hold new task details
                 text: e.target.value,
                 completed: false,
-                date: new Date().toLocaleDateString(),            //date and time when task is added part of js
-                time: new Date().toLocaleTimeString()             //time when task is added part of js
+                date: new Date().toLocaleDateString(),                                    //date and time when task is added part of js
+                time: new Date().toLocaleTimeString()                                     //time when task is added part of js
             };
 
-            setTaskList([newTask, ...taskList]);                  //...is spread operator       
+            setTaskList([newTask, ...taskList]);                                          //...is spread operator       
             //updating the taskList state variable with new task added
             console.log(taskList);
 
-            e.target.value = '';                                  //resets the input field after pressing enter
+            e.target.value = '';                                                          //resets the input field after pressing enter
         };
     }
 
@@ -49,10 +49,10 @@ const TodoList = () => {
                 </div>
                 <div className='p-5 border-t-2'>
                     {
-                        taskList.map((task, index) => {                     //two types of rendering:
-                            return (                                        //1. Dynamic rendering 2. Conditional rendering
+                        taskList.map((task, index) => {                                      //two types of rendering:
+                            return (                                                         //1. Dynamic rendering 2. Conditional rendering
                                 <div
-                                    key={index}                             //key is used to uniquely identify each element in list
+                                    key={index}                                              //key is used to uniquely identify each element in list
                                     style={{
                                         borderColor: task.completed ? 'limegreen' : 'red',
                                         backgroundColor: task.completed ? '#ddffdd' : '#ffdddd'
@@ -63,11 +63,11 @@ const TodoList = () => {
                                             type="checkbox"
                                             checked={task.completed}
                                             onChange={(e) => {
-                                                const temp = taskList;       //creating a temp variable to hold current task list
+                                                const temp = taskList;                       //creating a temp variable to hold current task list
                                                 temp[index].completed = e.target.checked;    //updating completed status of the task at current index
                                                 console.log(temp[index]);
-                                                setTaskList([...temp]);      //updating the taskList state variable with modified temp variable
-                                            }}
+                                                setTaskList([...temp]);                      //updating the taskList state variable with modified temp variable
+                                            }} 
                                         />
                                         <p
                                             style={{ textDecoration: task.completed ? 'line-through' : 'none' }}

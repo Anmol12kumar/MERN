@@ -1,11 +1,17 @@
+const cors = require('cors');                                    //Cross-Origin Resource Sharing middleware
+
 const express = require('express');                              // Importing a package named 'packageName'
 
 const UserRouter = require('./routers/userRouter');              // Importing the userRouter module
-const ProductRouter = require('./routers/productRouter');        //Importing the productRouter module
+const ProductRouter = require('./routers/productRouter');        // Importing the productRouter module
 
 const app = express();                                           // Creating an instance of the express application
 
 const PORT = 5000;                                               // Defining the port number for the server to listen on
+
+app.use(cors({                                                   // Enabling CORS for all routes
+    origin: '*',                                                 // Allowing requests from any origin
+}));                                                 
 
 app.use(express.json());                                         // Middleware to parse JSON request bodies
 app.use('/user', UserRouter);                                    // Using the userRouter for routes starting with '/user'
